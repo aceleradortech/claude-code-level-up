@@ -610,7 +610,7 @@ global não definido" que se esperaria — é erro de sintaxe real por causa da
 mistura ESM/CJS), então a verificação aqui é estrutural, não de sintaxe Node.
 
 Run: `for f in camada-6-workflow/*.js; do grep -q "^export const meta" "$f" && grep -q "^return " "$f" && echo "OK $f" || echo "FALTA $f"; done; wc -w camada-6-workflow/README.md`
-Expected: 3 linhas `OK camada-6-workflow/example-workflow-*.js`, nenhuma linha `FALTA`, README com ~150-280 palavras (mais curto que os das camadas 3-5, é comparação, não tutorial completo — a nota sobre a DSL do Workflow tool soma ao total).
+Expected: 3 linhas `OK camada-6-workflow/example-workflow-*.js`, nenhuma linha `FALTA`, README com ~250-330 palavras (a nota sobre a DSL do Workflow tool, obrigatória pra evitar que alguém rode `node arquivo.js` e tome um erro de sintaxe confuso, soma ao total — mais longo que as camadas 3-5 apesar do formato de comparação).
 
 - [ ] **Step 6: Commit**
 
