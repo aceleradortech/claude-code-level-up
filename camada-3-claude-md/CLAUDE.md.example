@@ -1,0 +1,29 @@
+# CLAUDE.md
+# TODO: substitua os placeholders abaixo pelo seu projeto real.
+# Este arquivo é lido automaticamente pelo Claude Code no início de cada sessão.
+
+## Stack
+- Linguagem: # TODO (ex: TypeScript)
+- Framework: # TODO (ex: Next.js 15, App Router)
+- Banco de dados: # TODO (ex: Postgres via Drizzle ORM)
+- Testes: # TODO (ex: Vitest)
+
+## Convenções
+- # TODO (ex: componentes em PascalCase, hooks prefixados com `use`)
+- # TODO (ex: nunca commitar sem rodar `pnpm lint`)
+- # TODO (ex: idioma dos comentários e commits: português)
+
+## Comandos úteis
+```bash
+# TODO (ex: pnpm dev        # sobe o servidor local na porta 3000)
+# TODO (ex: pnpm test       # roda a suíte de testes)
+# TODO (ex: pnpm db:migrate # aplica migrations pendentes)
+```
+
+## Armadilhas conhecidas
+- # TODO (ex: a tabela `orders` usa soft delete — nunca faça DELETE direto)
+- # TODO (ex: o webhook X precisa de HMAC válido ou a Meta rejeita silenciosamente)
+
+## Arquitetura (opcional, para projetos maiores)
+- # TODO (ex: "feature-first" — cada domínio de negócio tem sua pasta com
+  components/, hooks/ e api/ próprios — não organize por tipo de arquivo)
