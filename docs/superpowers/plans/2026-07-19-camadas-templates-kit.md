@@ -575,6 +575,12 @@ Os três exemplos aqui cobrem os padrões mais comuns:
 | `example-workflow-migration.js` | Migrar um padrão em massa: descobrir todos os pontos de uso, transformar cada um isolado, verificar. |
 | `example-workflow-research.js` | Pesquisar um tópico: buscas independentes por ângulos diferentes, síntese final com fontes. |
 
+Os arquivos `.js` usam a sintaxe do Workflow tool do Claude Code
+(`export const meta`, `agent()`, `pipeline()`, `parallel()`, `phase()`,
+`log()` como globals do runtime) — não são scripts Node.js standalone, não
+rode com `node arquivo.js` diretamente. Copie o conteúdo pro workflow que
+você for criar no Claude Code.
+
 **Como aplicar:**
 1. Escolha o exemplo mais próximo do seu caso.
 2. Substitua os placeholders (`TODO`) pelo domínio real — dimensões de
@@ -595,8 +601,16 @@ Próxima camada: parar de disparar o workflow você mesmo →
 
 - [ ] **Step 5: Verificar**
 
-Run: `for f in camada-6-workflow/*.js; do node --check "$f" || echo "FALHOU: $f"; done; wc -w camada-6-workflow/README.md`
-Expected: nenhuma linha "FALHOU" impressa (os 3 arquivos têm sintaxe JS válida — `agent`/`pipeline`/`parallel`/`log` ficam como identificadores globais não definidos, o que `node --check` não reporta pois só valida sintaxe), README com ~150-250 palavras (mais curto que os das camadas 3-5, é comparação, não tutorial completo).
+Nota: estes `.js` usam a sintaxe do Workflow tool do Claude Code, que mistura
+`export const meta = {...}` (só válido em ESM) com `return {...}` no nível
+superior do script (só válido dentro do wrapper de função do CommonJS) — é
+uma DSL própria do runtime do Workflow tool, não JavaScript standalone.
+`node --check` rejeita esses arquivos legitimamente (não é o "identificador
+global não definido" que se esperaria — é erro de sintaxe real por causa da
+mistura ESM/CJS), então a verificação aqui é estrutural, não de sintaxe Node.
+
+Run: `for f in camada-6-workflow/*.js; do grep -q "^export const meta" "$f" && grep -q "^return " "$f" && echo "OK $f" || echo "FALTA $f"; done; wc -w camada-6-workflow/README.md`
+Expected: 3 linhas `OK camada-6-workflow/example-workflow-*.js`, nenhuma linha `FALTA`, README com ~150-280 palavras (mais curto que os das camadas 3-5, é comparação, não tutorial completo — a nota sobre a DSL do Workflow tool soma ao total).
 
 - [ ] **Step 6: Commit**
 
