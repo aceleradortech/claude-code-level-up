@@ -859,7 +859,7 @@ suba uma camada quando fizer sentido.
 ---
 
 Feito por @danielnascimento.dev — mais conteúdo sobre Claude Code e
-engenharia agêntica em <!-- TODO: cole o link exato aqui antes de publicar -->.
+engenharia agêntica em [TODO: cole o link aqui antes de publicar].
 ```
 
 - [ ] **Step 2: Verificar**
