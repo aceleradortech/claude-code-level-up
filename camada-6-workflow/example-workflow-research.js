@@ -15,12 +15,14 @@ const ANGLES = [
 ]
 
 const findings = await parallel(
-  ANGLES.map(a => () => agent(a.prompt, { label: a.key, phase: 'Search' })),
+  ANGLES.map(a => () => agent(a.prompt, { label: a.key, phase: 'Search' }).then(result => ({ angle: a, result }))),
 )
+
+const sections = findings.filter(Boolean).filter(f => f.result).map(f => `## ${f.angle.key}\n${f.result}`)
 
 const report = await agent(
   `Sintetize os achados abaixo num relatório curto, com uma seção por ângulo e as fontes citadas inline. ` +
-  `Não repita informação entre seções.\n\n${findings.filter(Boolean).map((f, i) => `## ${ANGLES[i].key}\n${f}`).join('\n\n')}`,
+  `Não repita informação entre seções.\n\n${sections.join('\n\n')}`,
   { label: 'synthesize', phase: 'Synthesize' },
 )
 

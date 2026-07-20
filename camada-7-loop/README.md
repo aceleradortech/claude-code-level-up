@@ -3,7 +3,7 @@
 Na camada 6 você ainda dispara o workflow. Na camada 7 você para de
 promptar — o loop prompta o Claude por você, numa recorrência, sem
 supervisão em tempo real. É o topo da progressão do carrossel: "issue
-detectada, corrigida, testada, PR mesclado, enquanto você dorme."
+detectada, corrigida, testada, PR aberto, enquanto você dorme."
 
 Os três exemplos aqui cobrem níveis crescentes de autonomia:
 

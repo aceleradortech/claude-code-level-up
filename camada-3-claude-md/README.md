@@ -6,8 +6,8 @@ vez. O `CLAUDE.md` resolve isso. É um arquivo de memória lido
 automaticamente no início de cada sessão — você explica uma vez, e toda
 sessão nova já começa sabendo o essencial.
 
-É aqui que a maior parte de quem usa Claude Code para. Segundo o carrossel
-que trouxe você até aqui, 90% nunca passa daqui.
+A maioria nunca chega até aqui — segundo o carrossel que trouxe você até
+aqui, 90% para na camada 2, sem nunca criar um CLAUDE.md.
 
 **Como aplicar:**
 1. Copie `CLAUDE.md.example` para a raiz do seu projeto como `CLAUDE.md`.

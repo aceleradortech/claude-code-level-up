@@ -2,7 +2,7 @@
 
 Na camada 5 você ainda orquestra à mão: decide o que cada sessão faz,
 revisa cada uma. Na camada 6 um agente orquestrador roda o fluxo inteiro —
-dispara dezenas de agentes em fases, cada um isolado, e revisa os próprios
+dispara vários agentes em fases, cada um isolado, e revisa os próprios
 agentes antes de te entregar o resultado. Você sai da execução e entra só
 na definição do fluxo e na revisão final.
 
@@ -15,8 +15,9 @@ Os três exemplos aqui cobrem os padrões mais comuns:
 | `example-workflow-research.js` | Pesquisar um tópico: buscas independentes por ângulos diferentes, síntese final com fontes. |
 
 Os arquivos `.js` usam a sintaxe do Workflow tool do Claude Code
-(`export const meta`, `agent()`, `pipeline()`, `parallel()`, `phase()`,
-`log()` como globals do runtime) — não são scripts Node.js standalone, não
+(`export const meta`, `agent()`, `pipeline()`, `parallel()`, `log()` como
+globals do runtime, e `phase` como opção de agrupamento) — não são scripts
+Node.js standalone, não
 rode com `node arquivo.js` diretamente. Copie o conteúdo pro workflow que
 você for criar no Claude Code.
 
