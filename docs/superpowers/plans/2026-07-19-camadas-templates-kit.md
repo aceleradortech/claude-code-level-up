@@ -914,17 +914,22 @@ Expected: exatamente estes 20 arquivos (caminhos relativos à raiz do repo):
 
 - [ ] **Step 2: Checar que nenhum "TBD" ficou pra trás (placeholders devem ser `TODO`, nunca `TBD`)**
 
-Run: `grep -rn "TBD" --include="*.md" --include="*.js" --include="*.sh" --include="*.example" . | grep -v '^./docs/'`
-Expected: nenhum resultado (grep sai com código 1).
+Run: `grep -rn "TBD" --include="*.md" --include="*.js" --include="*.sh" --include="*.example" . | grep -v 'docs/superpowers/'`
+Expected: nenhum resultado (grep sai com código 1). Nota: o filtro usa `docs/superpowers/` sem `^./` porque o prefixo de path que `grep -r` imprime varia entre implementações (GNU vs BSD/macOS) — o objetivo é só excluir os próprios arquivos de spec/plano, que citam "TBD" como exemplo de red flag a evitar, não um placeholder real deixado pra trás.
 
 - [ ] **Step 3: Checar que todos os links internos entre READMEs resolvem**
 
 Run: `grep -rhoE '\]\(\.\./[a-z0-9./-]+/\)' camada-*/README.md | sed 's/](\.\.\///;s/)//' | sort -u | while read -r d; do [ -d "$d" ] && echo "OK $d" || echo "FALTA $d"; done`
 Expected: só linhas `OK` (um caminho `camada-N.../` por vez, resolvido relativo à raiz do repo), nenhuma `FALTA`.
 
-- [ ] **Step 4: Rodar sintaxe de todos os scripts/scripts JS de novo, de ponta a ponta**
+- [ ] **Step 4: Rodar sintaxe do script bash e checagem estrutural dos exemplos de workflow, de ponta a ponta**
 
-Run: `bash -n camada-5-times-de-agentes/setup-worktrees.sh && for f in camada-6-workflow/*.js; do node --check "$f"; done && echo "todos os scripts ok"`
+Nota: os `.js` de `camada-6-workflow/` são DSL do Workflow tool (mistura
+`export const meta` com `return` no nível superior — ver a nota da Task 5),
+não JavaScript standalone. `node --check` rejeita esses arquivos
+legitimamente; a checagem aqui usa o mesmo grep estrutural da Task 5.
+
+Run: `bash -n camada-5-times-de-agentes/setup-worktrees.sh && for f in camada-6-workflow/*.js; do grep -q "^export const meta" "$f" && grep -q "^return " "$f" || { echo "FALHOU: $f"; exit 1; }; done && echo "todos os scripts ok"`
 Expected: última linha impressa é `todos os scripts ok`.
 
 - [ ] **Step 5: Commit final (se algum ajuste foi feito durante a verificação)**
